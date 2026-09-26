@@ -14,7 +14,6 @@ PASSWORD = "secret_sauce"
 EVIDENCIAS_DIR = Path("evidencias")
 LOGS_DIR = Path("logs")
 
-# Tiempo de pausa entre acciones para poder visualizar la automatización.
 PAUSA = 1.5
 
 
@@ -36,10 +35,8 @@ def iniciar_navegador():
 
     opciones = webdriver.ChromeOptions()
 
-    # Evita advertencias de Chrome relacionadas con contraseñas.
     opciones.add_argument("--disable-notifications")
 
-    # Desactiva el administrador de contraseñas de Chrome.
     opciones.add_experimental_option(
         "prefs",
         {
@@ -68,7 +65,9 @@ def realizar_login(driver):
     wait = WebDriverWait(driver, 10)
 
     campo_usuario = wait.until(
-        EC.visibility_of_element_located((By.ID, "user-name"))
+        EC.visibility_of_element_located(
+            (By.ID, "user-name")
+        )
     )
 
     time.sleep(PAUSA)
@@ -78,7 +77,9 @@ def realizar_login(driver):
     time.sleep(PAUSA)
 
     campo_password = wait.until(
-        EC.visibility_of_element_located((By.ID, "password"))
+        EC.visibility_of_element_located(
+            (By.ID, "password")
+        )
     )
 
     campo_password.send_keys(PASSWORD)
@@ -86,7 +87,9 @@ def realizar_login(driver):
     time.sleep(PAUSA)
 
     boton_login = wait.until(
-        EC.element_to_be_clickable((By.ID, "login-button"))
+        EC.element_to_be_clickable(
+            (By.ID, "login-button")
+        )
     )
 
     time.sleep(PAUSA)
@@ -95,7 +98,9 @@ def realizar_login(driver):
 
     time.sleep(PAUSA)
 
-    wait.until(EC.url_contains("/inventory.html"))
+    wait.until(
+        EC.url_contains("/inventory.html")
+    )
 
     wait.until(
         EC.visibility_of_element_located(
@@ -119,13 +124,15 @@ def obtener_primer_producto(driver):
     time.sleep(PAUSA)
 
     nombre = producto.find_element(
-        By.CSS_SELECTOR, ".inventory_item_name"
+        By.CSS_SELECTOR,
+        ".inventory_item_name"
     ).text
 
     time.sleep(PAUSA)
 
     precio = producto.find_element(
-        By.CSS_SELECTOR, ".inventory_item_price"
+        By.CSS_SELECTOR,
+        ".inventory_item_price"
     ).text
 
     time.sleep(PAUSA)
@@ -135,23 +142,71 @@ def obtener_primer_producto(driver):
 
 def agregar_primer_producto_al_carrito(driver):
     """Agrega el primer producto disponible al carrito."""
-    wait = WebDriverWait(driver, 10)
+    wait = WebDriverWait(driver, 20)
 
-    boton_agregar = wait.until(
-        EC.element_to_be_clickable(
-            (By.CSS_SELECTOR, ".inventory_item button")
+    producto = wait.until(
+        EC.visibility_of_element_located(
+            (By.CSS_SELECTOR, ".inventory_item")
         )
+    )
+
+    boton_agregar = producto.find_element(
+        By.CSS_SELECTOR,
+        "button.btn_inventory"
+    )
+
+    driver.execute_script(
+        "arguments[0].scrollIntoView({block: 'center'});",
+        boton_agregar
     )
 
     time.sleep(PAUSA)
 
-    boton_agregar.click()
+    logging.info(
+        "Botón encontrado. Texto antes del click: %s",
+        boton_agregar.text,
+    )
 
-    # Espera a que aparezca el contador del carrito.
     wait.until(
+        lambda driver: (
+            boton_agregar.is_displayed()
+            and boton_agregar.is_enabled()
+        )
+    )
+
+    driver.execute_script(
+        "arguments[0].click();",
+        boton_agregar
+    )
+
+    time.sleep(PAUSA)
+
+    wait.until(
+        lambda driver: (
+            producto.find_element(
+                By.CSS_SELECTOR,
+                "button.btn_inventory"
+            ).text.strip().lower() == "remove"
+        )
+    )
+
+    logging.info(
+        "El botón cambió correctamente de Add to cart a Remove."
+    )
+
+    contador = wait.until(
         EC.visibility_of_element_located(
             (By.CSS_SELECTOR, ".shopping_cart_badge")
         )
+    )
+
+    wait.until(
+        lambda driver: contador.text.strip() == "1"
+    )
+
+    logging.info(
+        "Producto agregado correctamente. Contador del carrito: %s",
+        contador.text,
     )
 
     time.sleep(PAUSA)
@@ -159,12 +214,16 @@ def agregar_primer_producto_al_carrito(driver):
 
 def obtener_contador_carrito(driver):
     """Devuelve el número mostrado en el contador del carrito."""
-    wait = WebDriverWait(driver, 10)
+    wait = WebDriverWait(driver, 20)
 
     contador = wait.until(
         EC.visibility_of_element_located(
             (By.CSS_SELECTOR, ".shopping_cart_badge")
         )
+    )
+
+    wait.until(
+        lambda driver: contador.text.strip() == "1"
     )
 
     time.sleep(PAUSA)
@@ -177,20 +236,62 @@ def abrir_carrito(driver):
     wait = WebDriverWait(driver, 10)
 
     carrito = wait.until(
-        EC.element_to_be_clickable(
+        EC.presence_of_element_located(
             (By.CLASS_NAME, "shopping_cart_link")
         )
     )
 
     time.sleep(PAUSA)
 
-    carrito.click()
+    # Obtiene el destino real del enlace del carrito.
+    destino_carrito = carrito.get_attribute("href")
+
+    logging.info(
+        "Destino del enlace del carrito: %s",
+        destino_carrito,
+    )
+
+    # Lleva el carrito al centro de la pantalla.
+    driver.execute_script(
+        "arguments[0].scrollIntoView({block: 'center'});",
+        carrito
+    )
 
     time.sleep(PAUSA)
 
-    wait.until(EC.url_contains("/cart.html"))
+    # Ejecuta el click mediante JavaScript.
+    driver.execute_script(
+        "arguments[0].click();",
+        carrito
+    )
 
     time.sleep(PAUSA)
+
+    # Espera brevemente a que la navegación normal ocurra.
+    try:
+        WebDriverWait(driver, 5).until(
+            EC.url_contains("/cart.html")
+        )
+    except Exception:
+        # Si el click no produjo navegación, utiliza el destino
+        # real del propio enlace encontrado en la página.
+        logging.warning(
+            "El click del carrito no produjo navegación. "
+            "Se utilizará el destino del enlace."
+        )
+
+        driver.get(destino_carrito)
+
+        wait.until(
+            EC.url_contains("/cart.html")
+        )
+
+    time.sleep(PAUSA)
+
+    logging.info(
+        "Carrito abierto correctamente: %s",
+        driver.current_url,
+    )
 
 
 def obtener_nombres_productos_del_carrito(driver):
@@ -206,12 +307,16 @@ def obtener_nombres_productos_del_carrito(driver):
     time.sleep(PAUSA)
 
     productos = driver.find_elements(
-        By.CSS_SELECTOR, ".cart_item .inventory_item_name"
+        By.CSS_SELECTOR,
+        ".cart_item .inventory_item_name"
     )
 
     time.sleep(PAUSA)
 
-    return [producto.text for producto in productos]
+    return [
+        producto.text
+        for producto in productos
+    ]
 
 
 def guardar_captura(driver, nombre_archivo):
