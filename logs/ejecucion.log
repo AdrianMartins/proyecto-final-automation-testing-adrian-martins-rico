@@ -1,0 +1,53 @@
+2026-09-25 20:48:21,963 - INFO - Iniciando prueba de login.
+2026-09-25 20:48:22,872 - INFO - Login exitoso. Se llegó al inventario correctamente.
+2026-09-25 20:48:26,412 - INFO - Iniciando prueba de navegación y catálogo.
+2026-09-25 20:48:26,990 - INFO - Primer producto: Sauce Labs Backpack - Precio: $29.99
+2026-09-25 20:48:30,462 - INFO - Iniciando prueba de carrito.
+2026-09-25 20:48:31,196 - INFO - Producto agregado correctamente al carrito: Sauce Labs Backpack - $29.99
+2026-09-25 20:54:35,385 - INFO - Iniciando prueba de login.
+2026-09-25 20:54:36,307 - INFO - Login exitoso. Se llegó al inventario correctamente.
+2026-09-25 20:54:44,775 - INFO - Iniciando prueba de navegación y catálogo.
+2026-09-25 20:54:45,388 - INFO - Primer producto: Sauce Labs Backpack - Precio: $29.99
+2026-09-25 20:54:53,860 - INFO - Iniciando prueba de carrito.
+2026-09-25 20:54:54,569 - INFO - Producto agregado correctamente al carrito: Sauce Labs Backpack - $29.99
+2026-09-25 20:55:06,297 - INFO - Iniciando prueba de login.
+2026-09-25 20:55:06,817 - INFO - Login exitoso. Se llegó al inventario correctamente.
+2026-09-25 20:55:15,258 - INFO - Iniciando prueba de navegación y catálogo.
+2026-09-25 20:55:15,852 - INFO - Primer producto: Sauce Labs Backpack - Precio: $29.99
+2026-09-25 20:55:24,265 - INFO - Iniciando prueba de carrito.
+2026-09-25 20:55:24,963 - INFO - Producto agregado correctamente al carrito: Sauce Labs Backpack - $29.99
+2026-09-25 20:57:58,019 - INFO - Iniciando prueba de login.
+2026-09-25 20:58:08,931 - INFO - Login exitoso. Se llegó al inventario correctamente.
+2026-09-25 20:58:18,916 - INFO - Iniciando prueba de navegación y catálogo.
+2026-09-25 20:58:34,396 - INFO - Primer producto: Sauce Labs Backpack - Precio: $29.99
+2026-09-25 20:58:44,355 - INFO - Iniciando prueba de carrito.
+2026-09-25 21:02:58,546 - INFO - Iniciando prueba de login.
+2026-09-25 21:03:09,473 - INFO - Login exitoso. Se llegó al inventario correctamente.
+2026-09-25 21:03:19,447 - INFO - Iniciando prueba de navegación y catálogo.
+2026-09-25 21:03:34,934 - INFO - Primer producto: Sauce Labs Backpack - Precio: $29.99
+2026-09-25 21:03:44,866 - INFO - Iniciando prueba de carrito.
+2026-09-25 21:04:12,538 - INFO - Producto agregado correctamente al carrito: Sauce Labs Backpack - $29.99
+2026-09-25 21:09:55,519 - INFO - Iniciando prueba de login.
+2026-09-25 21:10:06,427 - INFO - Login exitoso. Se llegó al inventario correctamente.
+2026-09-25 21:10:16,358 - INFO - Iniciando prueba de navegación y catálogo.
+2026-09-25 21:10:29,256 - INFO - Iniciando recorrido del catálogo mediante scroll.
+2026-09-25 21:10:32,289 - INFO - Se llegó al final del catálogo.
+2026-09-25 21:10:39,869 - INFO - Primer producto: Sauce Labs Backpack - Precio: $29.99
+2026-09-25 21:10:49,825 - INFO - Iniciando prueba de carrito.
+2026-09-25 21:11:17,484 - INFO - Producto agregado correctamente al carrito: Sauce Labs Backpack - $29.99
+2026-09-25 21:43:43,924 - INFO - Iniciando prueba de login.
+2026-09-25 21:43:54,897 - INFO - Login exitoso. Se llegó al inventario correctamente.
+2026-09-25 21:44:04,816 - INFO - Iniciando prueba de navegación y catálogo.
+2026-09-25 21:44:17,794 - INFO - Iniciando recorrido del catálogo mediante scroll.
+2026-09-25 21:44:20,827 - INFO - Se llegó al final del catálogo.
+2026-09-25 21:44:28,399 - INFO - Primer producto: Sauce Labs Backpack - Precio: $29.99
+2026-09-25 21:44:38,331 - INFO - Iniciando prueba de carrito.
+2026-09-25 21:45:05,911 - INFO - Producto agregado correctamente al carrito: Sauce Labs Backpack - $29.99
+2026-09-25 21:48:24,981 - INFO - Iniciando prueba de login.
+2026-09-25 21:48:36,157 - INFO - Login exitoso. Se llegó al inventario correctamente.
+2026-09-25 21:48:46,109 - INFO - Iniciando prueba de navegación y catálogo.
+2026-09-25 21:48:59,066 - INFO - Iniciando recorrido del catálogo mediante scroll.
+2026-09-25 21:49:02,096 - INFO - Se llegó al final del catálogo.
+2026-09-25 21:49:09,671 - INFO - Primer producto: Sauce Labs Backpack - Precio: $29.99
+2026-09-25 21:49:19,632 - INFO - Iniciando prueba de carrito.
+2026-09-25 21:49:47,226 - INFO - Producto agregado correctamente al carrito: Sauce Labs Backpack - $29.99
