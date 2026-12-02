@@ -1,11 +1,13 @@
 import logging
+import time
+import base64
 from datetime import datetime
 from pathlib import Path
 
 import pytest
+import pytest_html
 from selenium import webdriver
 
-import pytest_html
 
 BASE_DIR = Path(__file__).resolve().parent
 LOGS_DIR = BASE_DIR / "logs"
@@ -47,6 +49,9 @@ def driver():
 
     yield navegador
 
+    logging.info("Esperando 5 segundos antes de cerrar el navegador.")
+    time.sleep(5)
+
     logging.info("Cerrando navegador Chrome.")
     navegador.quit()
 
@@ -66,8 +71,6 @@ def pytest_runtest_makereport(item, call):
         return
 
     try:
-        import base64
-
         marca_tiempo = datetime.now().strftime("%Y%m%d_%H%M%S")
         nombre = f"{item.name}_{marca_tiempo}.png"
         ruta = EVIDENCIAS_DIR / nombre
