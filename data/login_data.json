@@ -1,0 +1,18 @@
+{
+    "credenciales_validas": {
+        "usuario": "standard_user",
+        "password": "secret_sauce"
+    },
+    "casos_login_negativo": [
+        {
+            "usuario": "usuario_invalido",
+            "password": "secret_sauce",
+            "descripcion": "Usuario inexistente"
+        },
+        {
+            "usuario": "standard_user",
+            "password": "password_incorrecta",
+            "descripcion": "Contraseña incorrecta"
+        }
+    ]
+}

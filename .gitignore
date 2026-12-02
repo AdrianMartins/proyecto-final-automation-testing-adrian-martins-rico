@@ -1,10 +1,24 @@
-__pycache__/
-*.pyc
-
+# Entornos virtuales
 .venv/
+.venv-1/
 venv/
 
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Pytest
 .pytest_cache/
 
+# Configuración de editores
 .idea/
 .vscode/
+
+# Logs
+*.log
+# Archivos generados durante las ejecuciones
+logs/*.log
+evidencias/*.png
+
+# Reporte antiguo de la pre-entrega
+reports/reporte.html
